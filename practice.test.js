@@ -4,7 +4,7 @@ const capitalize = mod.capitalize
 const reverseString = mod.reverseString
 const calculator = mod.calculator();
 const caesarCipher = mod.caesarCipher;
-
+const analyzeArray = mod.analyzeArray
 
 //capitalize test
 it("return string", () => {
@@ -71,14 +71,52 @@ test('no ciphering', () => {
     expect(caesarCipher('hahaha', 0)).toBe('hahaha')
 }) 
 test('return ciphered str', () => {
-    expect(caesarCipher('abc', 3)).toBe('xyz')
+    expect(caesarCipher('xyz', 3)).toBe('abc')
 })
-test('return itself', () => {
-    expect(caesarCipher('abc', 26)).toBe('abc')
+test('shift over 26', () => {
+    expect(caesarCipher('abc', 32)).toBe('ghi')
 })
 test('case preservation', () => {
     expect(caesarCipher('HeLLo', 3)).toBe('KhOOr')
 })
 test('punctuation', () => {
     expect(caesarCipher('Hello, World!', 3)).toBe('Khoor, Zruog!')
+})
+test('non-latin character', () => {
+    expect(caesarCipher('{[|!,;')).toBe('{[|!,;')
+})
+test('negative shift factor', () => {
+    expect(caesarCipher('abc', -5)).toBe('vwx')
+})
+test('negative shift factor for uppercase letter', () => {
+    expect(caesarCipher('ABC', -5)).toBe('VWX')
+})
+test('high shift factor for capital letter', () => {
+    expect(caesarCipher('XYZ', 10)).toBe('HIJ')
+})
+
+//analyzeArray function
+test('return object', () => {
+    let testArray = [
+        [1,8,3,4,2,6],
+        [32,1,6,8,3,623,2]
+    ]
+
+    let testResult = [
+        {
+            average: 4,
+            min: 1,
+            max: 8,
+            length: 6
+        },
+        {
+            average: 96.43,
+            min: 1,
+            max: 623,
+            length: 7
+        }
+    ]
+    testArray.forEach((arr, index) => {
+        expect(analyzeArray(arr)).toEqual(testResult[index])
+    })
 })
